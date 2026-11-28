@@ -59,6 +59,11 @@ passos de =:passos:=) ela fica parada. Se um slide metade for animado com um
 slide comum (=data-auto-animate=, mesmo =data-auto-animate-id=), o título
 desliza do centro da coluna esquerda ao centro do slide, sem esticar.
 
+A logo do canto superior direito é branca sobre o azul da forma metade e
+colorida sobre o branco, com o corte na borda do azul enquanto ele desliza.
+O quanta.js a cria (=.quanta-logo=) e acompanha a posição do azul durante as
+transições, então a velocidade configurada para elas não importa.
+
 #+begin_src org
 ,* Resultados
 :PROPERTIES:

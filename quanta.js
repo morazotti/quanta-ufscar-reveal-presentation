@@ -4,9 +4,14 @@
 // translúcidos. Ele só pula o fade quando os dois fundos têm o mesmo
 // data-background-hash, calculado apenas dos atributos data-background-*;
 // aqui as classes quanta-* entram nesse hash.
+// Reveal.getSlides() não devolve os slides com data-visibility="uncounted"
+// (os passos de :passos: a partir do segundo); sem hash neles, a forma
+// sairia e voltaria a cada passo. Por isso percorremos as <section> folha.
 (function () {
   function marcar() {
-    Reveal.getSlides().forEach(function (slide) {
+    Array.prototype.filter.call(document.querySelectorAll('.reveal .slides section'), function (s) {
+      return !s.querySelector('section');
+    }).forEach(function (slide) {
       var classes = Array.prototype.filter.call(slide.classList, function (c) {
         return c.indexOf('quanta-') === 0;
       });
@@ -58,4 +63,84 @@
     });
     evento.sheet.innerHTML = css;
   });
+})();
+
+// Logo do canto superior direito, branca sobre o azul da forma metade e
+// colorida sobre o branco, com o corte na borda esquerda do azul enquanto
+// ele desliza (ver .quanta-logo em custom.css). A borda é lida da posição
+// real do fundo a cada quadro, só enquanto há transição, então vale
+// qualquer duração ou curva do reveal.js. O valor vai só para o contêiner
+// da logo: escrevê-lo em .reveal ou no viewport reavaliaria o estilo da
+// árvore toda, que tem KaTeX.
+(function () {
+  var logo = document.createElement('div');
+  logo.className = 'quanta-logo';
+  ['cor', 'branca'].forEach(function (nome) {
+    var camada = document.createElement('div');
+    camada.className = 'quanta-logo-' + nome;
+    logo.appendChild(camada);
+  });
+
+  // Borda esquerda do azul, em px da janela, ou Infinity sem azul visível.
+  // O fundo .quanta-metade ocupa a largura toda e o azul é a metade
+  // direita dele; getBoundingClientRect já inclui o deslocamento da
+  // transição e o do .stack em que o fundo de um slide vertical fica.
+  function borda() {
+    var menor = Infinity;
+    if (Reveal.isOverview()) return menor;
+    document.querySelectorAll('.reveal .backgrounds .slide-background.quanta-metade')
+      .forEach(function (fundo) {
+        if (getComputedStyle(fundo).visibility !== 'visible') return;
+        var r = fundo.getBoundingClientRect();
+        if (r.width > 0) menor = Math.min(menor, r.left + r.width / 2);
+      });
+    return menor;
+  }
+
+  var aplicado = null;
+  function aplicar() {
+    var x = borda();
+    if (x === aplicado) return x;
+    aplicado = x;
+    logo.style.setProperty('--x',
+      x === Infinity ? '1000vw' : (x - logo.getBoundingClientRect().left) + 'px');
+    return x;
+  }
+
+  // Continua enquanto a borda se mexer, no mínimo 0,4 s (a transição de
+  // fundo pode demorar um quadro para começar) e no máximo 3 s.
+  var rodando = false, inicio = 0, parado = 0;
+  function quadro(agora) {
+    var antes = aplicado;
+    aplicar();
+    parado = aplicado === antes ? parado + 1 : 0;
+    if (agora - inicio < 3000 && (agora - inicio < 400 || parado < 6)) {
+      requestAnimationFrame(quadro);
+    } else {
+      rodando = false;
+    }
+  }
+  function seguir() {
+    inicio = performance.now();
+    parado = 0;
+    if (!rodando) {
+      rodando = true;
+      requestAnimationFrame(quadro);
+    }
+  }
+
+  function iniciar() {
+    Reveal.getViewportElement().appendChild(logo);
+    aplicar();
+    Reveal.on('slidechanged', seguir);
+    Reveal.on('overviewshown', seguir);
+    Reveal.on('overviewhidden', seguir);
+    window.addEventListener('resize', function () {
+      aplicado = null;
+      seguir();
+    });
+  }
+
+  if (Reveal.isReady()) iniciar();
+  else Reveal.on('ready', iniciar);
 })();

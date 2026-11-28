@@ -113,24 +113,44 @@
 }
 
 /* Logo reduzida no canto superior direito de todos os slides, exceto o de
-   título; entra e sai com fade, no tempo da transição padrão do reveal.js */
-.reveal-viewport::after {
-  content: "";
+   título; entra e sai com fade, no tempo da transição padrão do reveal.js.
+   O quanta.js cria o contêiner .quanta-logo com duas camadas iguais: a
+   colorida e a branca. --x é a posição da borda esquerda do azul da forma
+   metade, medida a partir da borda esquerda da logo: a colorida aparece à
+   esquerda dela, a branca à direita. Sem azul na tela, --x é enorme e só a
+   colorida aparece. */
+.quanta-logo {
+  --x: 1000vw;
   position: fixed;
   top: 1.5vw;
   right: 1.5vw;
   width: 6vw;
   height: 4.43vw; /* proporção do logo-redux.svg (231.29 x 170.62) */
-  background: url("img/logo-redux.svg") no-repeat center / contain;
   z-index: 1;
   pointer-events: none;
   transition: opacity 0.8s ease;
 }
 
+.quanta-logo > * {
+  position: absolute;
+  inset: 0;
+  background: no-repeat center / contain;
+}
+
+.quanta-logo-cor {
+  background-image: url("img/logo-redux.svg");
+  clip-path: inset(0 clamp(0px, calc(100% - var(--x)), 100%) 0 0);
+}
+
+.quanta-logo-branca {
+  background-image: url("img/logo-white-redux.svg");
+  clip-path: inset(0 0 0 clamp(0px, var(--x), 100%));
+}
+
 /* Antes de .ready o slide de título ainda não é .present: sem esta regra a
    logo apareceria no carregamento e sumiria com fade */
-.reveal-viewport:has(#sec-title-slide.present)::after,
-.reveal-viewport:not(:has(.reveal.ready))::after {
+.reveal-viewport:has(#sec-title-slide.present) .quanta-logo,
+.reveal-viewport:not(:has(.reveal.ready)) .quanta-logo {
   opacity: 0;
 }
 
@@ -140,8 +160,12 @@
   content: url("img/logo-white.svg");
 }
 
-.reveal-viewport:has(.reveal.has-dark-background)::after {
-  background-image: url("img/logo-white-redux.svg");
+.reveal-viewport:has(.reveal.has-dark-background) .quanta-logo-cor {
+  clip-path: inset(0 100% 0 0);
+}
+
+.reveal-viewport:has(.reveal.has-dark-background) .quanta-logo-branca {
+  clip-path: none;
 }
 
 /* Estilos de slide do template PPTX, ativados por slide com
@@ -205,11 +229,6 @@ html:not(.print-pdf, .reveal-print) .reveal-viewport:not(.reveal-scroll) .reveal
 /* Número do slide e controles ficam sobre o azul no canto inferior direito */
 .reveal:not(.overview):has(.slides section.present:is(.quanta-triangulo, .quanta-metade)) :is(.slide-number, .controls) {
   color: #ffffff;
-}
-
-/* Logo reduzida sobre o azul: versão branca */
-.reveal-viewport:has(.reveal:not(.overview) .slides section.present.quanta-metade)::after {
-  background-image: url("img/logo-white-redux.svg");
 }
 
 /* Slide metade: título centralizado na metade esquerda, demais elementos
