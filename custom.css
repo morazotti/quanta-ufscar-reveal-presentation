@@ -296,3 +296,36 @@ html:not(.print-pdf, .reveal-print) .reveal-viewport:not(.reveal-scroll) .reveal
 .reveal .slides section.quanta-metade table th {
   background: var(--quanta-laranja);
 }
+
+/* Notas de rodapé do org-re-reveal: presas à base do slide, fora do fluxo,
+   para não empurrar o conteúdo. O .slides tem transform, então position:
+   fixed se refere à caixa do slide (reveal_width x reveal_height), não à
+   janela. O número fica ao lado do texto (o .footpara é um bloco e o jogaria
+   para baixo). */
+.reveal .footnotes {
+  position: fixed;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  margin: 0;
+  font-size: 1em;
+  text-align: left;
+}
+
+.reveal .footnotes hr {
+  margin: 0 0 0.5em;
+}
+
+.reveal .footdef {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+}
+
+.reveal .footdef sup {
+  vertical-align: baseline;
+}
+
+.reveal .footdef p {
+  margin: 0;
+}
