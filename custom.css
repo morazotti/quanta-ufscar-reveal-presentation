@@ -329,3 +329,8 @@ html:not(.print-pdf, .reveal-print) .reveal-viewport:not(.reveal-scroll) .reveal
 .reveal .footdef p {
   margin: 0;
 }
+
+.reveal img.sombra {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
