@@ -334,3 +334,6 @@ html:not(.print-pdf, .reveal-print) .reveal-viewport:not(.reveal-scroll) .reveal
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
   border-radius: 4px;
 }
+
+
+.reveal .slide-number { font-size: 24px !important; } 

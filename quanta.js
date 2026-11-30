@@ -65,6 +65,31 @@
   });
 })();
 
+// Imagens no auto-animate. O Org exporta uma figura como <div class="figure">
+// <p><img></p></div>, e o reveal.js pareia o <p> (conteúdo vazio) e a <img>.
+// Cada um recebe o seu translate, e o <img> dentro do <p> já deslocado
+// soma os dois: a imagem sai do dobro da distância e volta ao lugar. Os
+// invólucros sem texto que contêm outro elemento animado ficam parados; só
+// o elemento de dentro se move.
+(function () {
+  Reveal.on('autoanimate', function (evento) {
+    var css = evento.sheet.innerHTML;
+    evento.toSlide.querySelectorAll('[data-auto-animate-target]').forEach(function (el) {
+      var id = el.dataset.autoAnimateTarget;
+      if (!id || id === 'unmatched' || el.textContent.trim() ||
+          !el.querySelector('[data-auto-animate-target]')) return;
+      var alvo = '[data-auto-animate-target="' + id + '"] {';
+      var inicio = css.indexOf(alvo);
+      if (inicio < 0) return;
+      var fim = css.indexOf('}', inicio);
+      css = css.slice(0, inicio) +
+            css.slice(inicio, fim).replace(/transform: [^;]*;/, 'transform: none !important;') +
+            css.slice(fim);
+    });
+    evento.sheet.innerHTML = css;
+  });
+})();
+
 // Logo do canto superior direito, branca sobre o azul da forma metade e
 // colorida sobre o branco, com o corte na borda esquerda do azul enquanto
 // ele desliza (ver .quanta-logo em custom.css). A borda é lida da posição
