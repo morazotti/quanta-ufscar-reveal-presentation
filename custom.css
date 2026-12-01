@@ -335,5 +335,17 @@ html:not(.print-pdf, .reveal-print) .reveal-viewport:not(.reveal-scroll) .reveal
   border-radius: 4px;
 }
 
-
 .reveal .slide-number { font-size: 24px !important; } 
+
+
+/* Opção 1: Mover as setas para cima */
+.reveal .controls {
+  bottom: 50px !important;
+}
+
+/* Opção 2: Centralizar o número do slide */
+.reveal .slide-number {
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
