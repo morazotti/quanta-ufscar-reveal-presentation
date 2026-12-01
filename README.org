@@ -112,6 +112,23 @@ use a navegação linear:
 ,#+REVEAL_EXTRA_OPTIONS: navigationMode: 'linear'
 #+end_src
 
+* Sem ox-reveal: HTML puro
+=modelo.html= é uma apresentação pronta em HTML com as mesmas opções do
+=quanta.setup= (reveal.js 6, 1920×1080, MathJax 3, Plotly, =custom.css= e
+=quanta.js=) e exemplos de cada recurso do tema: slide de título,
+=quanta-triangulo=, =quanta-metade= (com =esquerda=/=direita=),
+auto-animate, slides verticais, fórmulas, tabela, gráfico Plotly, código,
+nota de rodapé e notas do apresentador.
+
+#+begin_src sh
+cd minha-apresentacao
+git submodule add git@github.com:morazotti/quanta-ufscar-reveal-presentation.git quanta
+cp quanta/modelo.html index.html
+#+end_src
+
+Edite o =index.html= e abra no navegador. Os caminhos =quanta/...= são
+relativos a ele, como no export do Org.
+
 * Atualizar o tema numa apresentação
 #+begin_src sh
 git submodule update --remote quanta

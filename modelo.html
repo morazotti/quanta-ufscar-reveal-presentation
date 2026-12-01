@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!--
+  Modelo de apresentação Quanta UFSCar para quem NÃO usa ox-reveal / org-re-reveal.
+
+  Uso:
+    minha-apresentacao/
+    ├── index.html      ← cópia deste arquivo
+    └── quanta/         ← este repositório (submódulo ou cópia)
+
+    cd minha-apresentacao
+    git submodule add git@github.com:morazotti/quanta-ufscar-reveal-presentation.git quanta
+    cp quanta/modelo.html index.html
+
+  Os caminhos quanta/... são relativos a este HTML. Para publicar, copie a
+  pasta quanta/ junto com o HTML. reveal.js, MathJax e Plotly vêm de CDN.
+
+  Equivale ao que o quanta.setup gera no ox-reveal:
+    reveal.js 6, tema white, 1920×1080, número do slide c/t, MathJax 3,
+    Plotly, custom.css e quanta.js.
+-->
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Título da apresentação</title>
+  <meta name="author" content="Nome do Autor" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- reveal.js 6 + tema white -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/theme/white.css" id="theme" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/plugin/highlight/monokai.css" />
+
+  <!-- Tema Quanta (depois do tema white, para sobrescrevê-lo) -->
+  <link rel="stylesheet" href="quanta/custom.css" />
+
+  <!-- Favicon: logo reduzida, branca em tema escuro -->
+  <link rel="icon" type="image/svg+xml" href="quanta/img/favicon.svg" />
+
+  <!-- Plotly no <head>: os gráficos dos slides chamam Plotly.newPlot
+       durante o carregamento da página. Remova se não usar gráficos. -->
+  <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================================
+           Slide de título. O id "sec-title-slide" é usado pelo
+           custom.css (logo grande, cores) e esconde a logo do canto.
+           class="quanta-triangulo" é opcional.
+           ============================================================ -->
+      <section id="sec-title-slide" class="quanta-triangulo">
+        <img class="logo" src="quanta/img/logo.svg" alt="Quanta UFSCar" />
+        <h2 class="title">Título da apresentação</h2>
+        <h3 class="author">Nome do Autor</h3>
+        <h3 class="email">nome@exemplo.com</h3>
+      </section>
+
+      <!-- ============================================================
+           Slide comum
+           ============================================================ -->
+      <section>
+        <h2>Introdução</h2>
+        <ul>
+          <li>Listas têm marcadores em <span class="laranja">laranja</span></li>
+          <li><strong>Negrito</strong> fica em azul</li>
+          <li>Destaques: <span class="azul">azul</span> e <span class="laranja">laranja</span></li>
+          <li class="fragment">Este item aparece num segundo passo (fragment)</li>
+        </ul>
+        <!-- Notas do apresentador: tecla S -->
+        <aside class="notes">Notas visíveis só na visão do apresentador.</aside>
+      </section>
+
+      <!-- ============================================================
+           Estilo "triângulo": triângulo azul no canto inferior direito
+           ============================================================ -->
+      <section class="quanta-triangulo">
+        <h2>Slide com triângulo</h2>
+        <p>Fórmula inline $E = mc^2$ e em destaque:</p>
+        <p>$$\hat{H}\,\lvert\psi\rangle = i\hbar\,\frac{\partial}{\partial t}\lvert\psi\rangle$$</p>
+      </section>
+
+      <!-- Dois slides seguidos com a mesma classe: a forma fica parada -->
+      <section class="quanta-triangulo">
+        <h2>Slide com triângulo (cont.)</h2>
+        <table>
+          <thead><tr><th>Método</th><th>Erro</th><th>Tempo (s)</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>0,01</td><td>1,2</td></tr>
+            <tr><td>B</td><td>0,03</td><td>0,4</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============================================================
+           Estilo "metade": metade direita azul. O título vai para a
+           esquerda; o resto, em branco, para a direita.
+           ============================================================ -->
+      <section class="quanta-metade">
+        <h2>Resultados</h2>
+        <ul>
+          <li>Texto na metade azul</li>
+          <li>Segundo item</li>
+        </ul>
+      </section>
+
+      <!-- Metade com texto também à esquerda (div.esquerda, abaixo do
+           título). O lado direito precisa ser UM único elemento
+           (div.direita, ou uma só lista/parágrafo). -->
+      <section class="quanta-metade">
+        <h2>Discussão</h2>
+        <div class="esquerda">
+          <p>Texto abaixo do título.</p>
+        </div>
+        <div class="direita">
+          <p>Texto na metade azul.</p>
+          <ul><li>item</li></ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           Auto-animate: de um slide metade para um comum, o título
+           desliza do centro da coluna esquerda ao centro do slide.
+           Os dois <section> precisam de data-auto-animate e do mesmo
+           data-auto-animate-id.
+           ============================================================ -->
+      <section class="quanta-metade" data-auto-animate data-auto-animate-id="conclusao">
+        <h2>Conclusão</h2>
+        <p>Antes</p>
+      </section>
+      <section data-auto-animate data-auto-animate-id="conclusao">
+        <h2>Conclusão</h2>
+        <p>Depois</p>
+      </section>
+
+      <!-- ============================================================
+           Slides verticais: um <section> contendo outros <section>
+           (seta para baixo / PageDown)
+           ============================================================ -->
+      <section>
+        <section>
+          <h2>Seção com slides verticais</h2>
+          <p>Use ↓ ou PageDown.</p>
+        </section>
+        <section>
+          <h3>Subslide</h3>
+          <!-- Imagem com sombra -->
+          <img class="sombra" src="quanta/img/logo.svg" alt="Exemplo" style="width: 40%;" />
+        </section>
+      </section>
+
+      <!-- ============================================================
+           Gráfico Plotly
+           ============================================================ -->
+      <section>
+        <h2>Gráfico</h2>
+        <div id="grafico-exemplo" style="width: 1200px; height: 600px; margin: 0 auto;"></div>
+        <script>
+          Plotly.newPlot("grafico-exemplo",
+            [{ x: [1, 2, 3, 4, 5], y: [1, 4, 9, 16, 25], mode: "lines+markers",
+               line: { color: "#242F62" }, marker: { color: "#E53B11", size: 12 } }],
+            { margin: { t: 20 }, font: { family: "Noto Sans", size: 22 } });
+          // Para carregar uma figura salva em JSON (equivale a {{{plotly(id, arq.json)}}}):
+          // fetch("figura.json").then(r => r.json())
+          //   .then(fig => Plotly.newPlot("id", fig.data, fig.layout, {frames: fig.frames || []}));
+        </script>
+      </section>
+
+      <!-- ============================================================
+           Código e nota de rodapé (presa à base do slide).
+           A nota só fica na base se o slide estiver dentro de um
+           <section> pai, como o ox-reveal exporta: o <section> de nível
+           superior do reveal.js tem perspective, o que prenderia a nota
+           à caixa do conteúdo. Por isso o <section> extra em volta.
+           ============================================================ -->
+      <section>
+      <section>
+        <h2>Código</h2>
+        <pre><code class="language-python" data-trim>
+import numpy as np
+x = np.linalg.solve(A, b)
+        </code></pre>
+        <p>Resultado conhecido<sup><a href="#fn1">1</a></sup>.</p>
+        <div class="footnotes">
+          <hr />
+          <div class="footdef">
+            <sup id="fn1">1</sup>
+            <div class="footpara"><p>Autor, <em>Revista</em> <strong>10</strong>, 123 (2026).</p></div>
+          </div>
+        </div>
+      </section>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- reveal.js e plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/plugin/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/plugin/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/plugin/zoom.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/plugin/math.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1920,
+      height: 1080,
+      margin: 0.02,
+      minScale: 0.5,
+      maxScale: 35,
+      slideNumber: "c/t",
+      hash: true,
+      center: true,
+      // Se o passador de slides mandar ←/→ (que pulam os verticais):
+      // navigationMode: "linear",
+      mathjax3: {
+        mathjax: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+      },
+      plugins: [RevealNotes, RevealHighlight, RevealZoom, RevealMath.MathJax3]
+    });
+  </script>
+
+  <!-- Depois de Reveal.initialize: fundos quanta-* sem piscar, logo do
+       canto e ajustes de auto-animate -->
+  <script src="quanta/quanta.js"></script>
+</body>
+</html>
